@@ -15,14 +15,14 @@ This template monitors the following components of a Firecrawl stack:
 
 ## Template Contents
 
-| Component | Items | Triggers |
-|---|---|---|
-| API | HTTP code, response time | 5xx alert, response time > 10s |
-| Containers (x5) | CPU, memory, status, restart count | — |
-| PostgreSQL | Readiness | Not ready alert |
-| RabbitMQ | Queue messages, consumers, unacked, uptime | Backlog > 1000 alert |
-| Redis | Memory, clients, hits, misses, evictions, commands | Evictions detected alert |
-| Worker | Health check | Unhealthy alert |
+| Component       | Items                                              | Triggers                       |
+| --------------- | -------------------------------------------------- | ------------------------------ |
+| API             | HTTP code, response time                           | 5xx alert, response time > 10s |
+| Containers (x5) | CPU, memory, status, restart count                 | —                              |
+| PostgreSQL      | Readiness                                          | Not ready alert                |
+| RabbitMQ        | Queue messages, consumers, unacked, uptime         | Backlog > 1000 alert           |
+| Redis           | Memory, clients, hits, misses, evictions, commands | Evictions detected alert       |
+| Worker          | Health check                                       | Unhealthy alert                |
 
 **Totals:** 33 items, 6 triggers, 4 graphs
 
@@ -65,35 +65,6 @@ sudo usermod -aG docker zabbix
 sudo systemctl restart zabbix-agent2
 ```
 
-### 5. Import the template
-
-Import `template/firecrawl-health-monitor.yaml` into Zabbix via **Configuration → Templates → Import**, or via the API:
-
-```bash
-curl -s -X POST https://zabbix-server/zabbix/api_jsonrpc.php \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "jsonrpc": "2.0",
-    "method": "configuration.import",
-    "params": {
-      "format": "yaml",
-      "rules": {
-        "templates": {
-          "createMissing": true,
-          "updateExisting": true
-        }
-      },
-      "source": <contents of firecrawl-health-monitor.yaml>
-    },
-    "auth": "<api-key>",
-    "id": 1
-  }'
-```
-
-### 6. Link the template to the host
-
-Go to **Configuration → Hosts**, select your host, and add the **Firecrawl Health Monitor** template.
-
 ## Graphs
 
 The template includes 4 pre-configured graphs:
@@ -103,38 +74,8 @@ The template includes 4 pre-configured graphs:
 - **RabbitMQ Queue Depth** — Message counts for extract_jobs, extract_dlq, and nuq_queue_scrape_prefetch queues
 - **Redis Memory Usage** — Redis used memory over time
 
-## Troubleshooting
-
-### Items returning `-1`
-
-This usually means the `zabbix` user cannot run Docker commands. Verify:
-
-```bash
-sudo -u zabbix docker ps
-```
-
-If it fails, ensure the user is in the `docker` group:
-
-```bash
-sudo usermod -aG docker zabbix
-sudo systemctl restart zabbix-agent2
-```
-
-### Type mismatch errors
-
-If you see `Value of type "string" is not suitable for value type "Numeric"`, the monitoring script is outputting extra characters. Check the script is the latest version — older versions had a newline bug in the error path.
-
-### Container status showing `0`
-
-Verify the containers are actually running:
-
-```bash
-docker ps --format '{{.Names}}'
-```
-
-The script matches container names exactly. If your container names differ, update the `CONTAINERS` array in the script.
+# 
 
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
-

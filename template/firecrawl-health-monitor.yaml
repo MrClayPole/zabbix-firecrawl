@@ -1,0 +1,434 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 1f51cc27c17a4ec6a5c469cf767e49c8
+      name: Firecrawl
+    - uuid: 0f723728be77451590fd4dbf13f38b82
+      name: Templates/Applications
+  templates:
+    - uuid: c43b37627b0d47d1806933438491acfb
+      template: 'Firecrawl Health Monitor'
+      name: 'Firecrawl Health Monitor'
+      description: 'Template for monitoring Firecrawl application health'
+      groups:
+        - name: Firecrawl
+        - name: Templates/Applications
+      items:
+        - uuid: 68f76b8c1b7f404b849c98a24d2d5d3c
+          name: 'API HTTP Code'
+          key: firecrawl.api.http_code
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: 036a5b289b47490d8e7fe6100b230674
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.api.http_code)>=500'
+              name: 'Firecrawl API returning 5xx'
+              priority: HIGH
+        - uuid: bdb935614e1f42bcb63f2100264b4315
+          name: 'API Response Time'
+          key: firecrawl.api.response_time
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: ms
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: 7e93ddd2e4b64f31937e060ccda572bb
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.api.response_time)>10000'
+              name: 'Firecrawl API response time > 10s'
+              priority: AVERAGE
+        - uuid: 1811c2298b1b42e89ce978b4ab4e58be
+          name: 'CPU - API'
+          key: 'firecrawl.container.cpu[firecrawl-api-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: '%'
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: dda946d460354c80b7de21c0f19f1e9e
+          name: 'CPU - RabbitMQ'
+          key: 'firecrawl.container.cpu[firecrawl-rabbitmq-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: '%'
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 54774321b8fc47d5a794d4ed4c947b9c
+          name: 'CPU - Redis'
+          key: 'firecrawl.container.cpu[firecrawl-redis-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: '%'
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: f92fc078b6994b829e2a8dbb3a17ab62
+          name: 'Memory - API'
+          key: 'firecrawl.container.mem_bytes[firecrawl-api-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: B
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 151ec436c44b44ac9181338e907899b7
+          name: 'Memory - PostgreSQL'
+          key: 'firecrawl.container.mem_bytes[firecrawl-nuq-postgres-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: B
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: ef3859ddab1246958765020954bfbf1b
+          name: 'Memory - RabbitMQ'
+          key: 'firecrawl.container.mem_bytes[firecrawl-rabbitmq-1]'
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: B
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 86fe040d1cfa47079bed28d6517156d3
+          name: 'Container Restarts - API'
+          key: 'firecrawl.container.restart_count[firecrawl-api-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: cfa10f2f33d041b1bd987528d66680c9
+          name: 'Container Restarts - PostgreSQL'
+          key: 'firecrawl.container.restart_count[firecrawl-nuq-postgres-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 0ae60caa7f1d4abc95de36d998af5a7d
+          name: 'Container Restarts - Playwright'
+          key: 'firecrawl.container.restart_count[firecrawl-playwright-service-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 5f4d0113275149f0aae97e4242f733dd
+          name: 'Container Restarts - RabbitMQ'
+          key: 'firecrawl.container.restart_count[firecrawl-rabbitmq-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 97887f1951ac4380b832670743dbc307
+          name: 'Container Restarts - Redis'
+          key: 'firecrawl.container.restart_count[firecrawl-redis-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 7bbb8b8098fd4a74bbb0e442837dbcfa
+          name: 'Container Status - API'
+          key: 'firecrawl.container.status[firecrawl-api-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 9ba6654fb33947499219d19f95f5d07e
+          name: 'Container Status - PostgreSQL'
+          key: 'firecrawl.container.status[firecrawl-nuq-postgres-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 3352ecda7d6b4691b85b6c0e48148eff
+          name: 'Container Status - Playwright'
+          key: 'firecrawl.container.status[firecrawl-playwright-service-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: bb2544bcca0d4fe8992d246f72451587
+          name: 'Container Status - RabbitMQ'
+          key: 'firecrawl.container.status[firecrawl-rabbitmq-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: d67c359533a843628baa0d6cf20be576
+          name: 'Container Status - Redis'
+          key: 'firecrawl.container.status[firecrawl-redis-1]'
+          delay: '180'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: d2793dd974024e5a973de3c2e921bdb2
+          name: 'PostgreSQL Readiness'
+          key: firecrawl.postgres.ready
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: f1450bb4bfad4e18a712cffc6334558d
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.postgres.ready)'
+              name: 'PostgreSQL not ready'
+              priority: HIGH
+        - uuid: 8ffd3dd5ea524655b9e9bdb1ba6982a5
+          name: 'RabbitMQ Queue Consumers - extract_jobs'
+          key: 'firecrawl.rabbitmq.queue_consumers[extract_jobs]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: eace707ea75248e0ae7b677b57052ffa
+          name: 'RabbitMQ Queue Messages - extract_dlq'
+          key: 'firecrawl.rabbitmq.queue_messages[extract_dlq]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 84702f0fdd30460dab1378853c2dfff1
+          name: 'RabbitMQ Queue Messages - extract_jobs'
+          key: 'firecrawl.rabbitmq.queue_messages[extract_jobs]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: 7147b55030c34d61a07b9cb7d45d9883
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.rabbitmq.queue_messages[extract_jobs])>1000'
+              name: 'RabbitMQ extract_jobs backlog > 1000'
+              priority: AVERAGE
+        - uuid: dfcf7f520ba048eb834f57b3c26c86ac
+          name: 'RabbitMQ Queue Messages - nuq_scrape'
+          key: 'firecrawl.rabbitmq.queue_messages[nuq_queue_scrape_prefetch]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 299df5d42abd4bfcb6791f54cf661d33
+          name: 'RabbitMQ Queue Ready - extract_jobs'
+          key: 'firecrawl.rabbitmq.queue_ready[extract_jobs]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 292df453e49c45adb01d503cc56e88ef
+          name: 'RabbitMQ Queue Unacked - extract_jobs'
+          key: 'firecrawl.rabbitmq.queue_unacked[extract_jobs]'
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 8831e1dab2a148cd901a1ea0e7f45c4d
+          name: 'RabbitMQ Uptime'
+          key: firecrawl.rabbitmq.uptime
+          delay: '300'
+          history: 7d
+          trends: 90d
+          units: s
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 042c882b2aa84acd8d8f58bac31debfd
+          name: 'Redis Connected Clients'
+          key: firecrawl.redis.connected_clients
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: f126a4e0025640369d546314c29fb430
+          name: 'Redis Evictions'
+          key: firecrawl.redis.evicted_keys
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: b864acf057eb4663bda72cf4a245dc3b
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.redis.evicted_keys)>0'
+              name: 'Redis evictions detected'
+              priority: WARNING
+        - uuid: 10e44d3e6c4040df8482d1e83ceaff82
+          name: 'Redis Keyspace Hits'
+          key: firecrawl.redis.keyspace_hits
+          delay: '60'
+          history: 7d
+          trends: 90d
+          units: ops/s
+          preprocessing:
+            - type: SIMPLE_CHANGE
+              parameters:
+                - ''
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: dc8e77cdc65142c98a4034cdfb50f446
+          name: 'Redis Keyspace Misses'
+          key: firecrawl.redis.keyspace_misses
+          delay: '60'
+          history: 7d
+          trends: 90d
+          units: ops/s
+          preprocessing:
+            - type: SIMPLE_CHANGE
+              parameters:
+                - ''
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 4e2e5dd8276345b9b1ea99174a66aeee
+          name: 'Redis Total Commands'
+          key: firecrawl.redis.total_commands
+          delay: '60'
+          history: 7d
+          trends: 90d
+          units: ops/s
+          preprocessing:
+            - type: SIMPLE_CHANGE
+              parameters:
+                - ''
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: 0361f3901f4244b782dcf1af8a3b795b
+          name: 'Redis Used Memory'
+          key: firecrawl.redis.used_memory_bytes
+          delay: '60'
+          history: 7d
+          value_type: FLOAT
+          trends: 90d
+          units: B
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+        - uuid: ac30e9208e164b259d6a321ca4ae7157
+          name: 'Worker Health'
+          key: firecrawl.worker.health
+          delay: '60'
+          history: 7d
+          trends: 90d
+          tags:
+            - tag: 'Applications:'
+              value: FireCrawl
+          triggers:
+            - uuid: 1918d881f3754db58ac4294371cf9675
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.worker.health)'
+              name: 'Firecrawl worker unhealthy'
+              priority: HIGH
+  graphs:
+    - uuid: da4e9ab3366f40b182ed0075bbcf4766
+      name: 'Container CPU Usage'
+      graph_items:
+        - color: FF0000
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.cpu[firecrawl-api-1]'
+        - sortorder: '1'
+          color: 00FF00
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.cpu[firecrawl-redis-1]'
+        - sortorder: '2'
+          color: 0000FF
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.cpu[firecrawl-rabbitmq-1]'
+    - uuid: 7fa5869f7c454f5cb4da3a44459fe3d8
+      name: 'Container Memory Usage'
+      graph_items:
+        - color: FF0000
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.mem_bytes[firecrawl-api-1]'
+        - sortorder: '1'
+          color: 00FF00
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.mem_bytes[firecrawl-api-1]'
+        - sortorder: '2'
+          color: 0000FF
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.container.mem_bytes[firecrawl-rabbitmq-1]'
+    - uuid: 5136c86927e74d989ed6a3436862a91e
+      name: 'RabbitMQ Queue Depth'
+      graph_items:
+        - color: FF0000
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.rabbitmq.queue_messages[extract_jobs]'
+        - sortorder: '1'
+          color: 00FF00
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.rabbitmq.queue_messages[extract_dlq]'
+        - sortorder: '2'
+          color: 0000FF
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: 'firecrawl.rabbitmq.queue_messages[nuq_queue_scrape_prefetch]'
+    - uuid: 74e25c58650f4029a9104ae01c337b2f
+      name: 'Redis Memory Usage'
+      graph_items:
+        - color: FF0000
+          item:
+            host: 'Firecrawl Health Monitor'
+            key: firecrawl.redis.used_memory_bytes

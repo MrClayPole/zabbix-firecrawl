@@ -164,6 +164,11 @@ zabbix_export:
           tags:
             - tag: 'Applications:'
               value: FireCrawl
+          triggers:
+            - uuid: 3df6f73c3a084d49a6fa94f7ca111001
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.container.status[firecrawl-api-1])=0'
+              name: 'Firecrawl API container not running'
+              priority: HIGH
         - uuid: 9ba6654fb33947499219d19f95f5d07e
           name: 'Container Status - PostgreSQL'
           key: 'firecrawl.container.status[firecrawl-nuq-postgres-1]'
@@ -173,6 +178,11 @@ zabbix_export:
           tags:
             - tag: 'Applications:'
               value: FireCrawl
+          triggers:
+            - uuid: 13d1be5404ea456da6e64fefdb44a002
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.container.status[firecrawl-nuq-postgres-1])=0'
+              name: 'Firecrawl PostgreSQL container not running'
+              priority: HIGH
         - uuid: 3352ecda7d6b4691b85b6c0e48148eff
           name: 'Container Status - Playwright'
           key: 'firecrawl.container.status[firecrawl-playwright-service-1]'
@@ -182,6 +192,11 @@ zabbix_export:
           tags:
             - tag: 'Applications:'
               value: FireCrawl
+          triggers:
+            - uuid: 5de8358bebf04c16b65be55c8df4c003
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.container.status[firecrawl-playwright-service-1])=0'
+              name: 'Firecrawl Playwright container not running'
+              priority: AVERAGE
         - uuid: bb2544bcca0d4fe8992d246f72451587
           name: 'Container Status - RabbitMQ'
           key: 'firecrawl.container.status[firecrawl-rabbitmq-1]'
@@ -191,6 +206,11 @@ zabbix_export:
           tags:
             - tag: 'Applications:'
               value: FireCrawl
+          triggers:
+            - uuid: 82010b0638fb45f5be35daa8c6ce5004
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.container.status[firecrawl-rabbitmq-1])=0'
+              name: 'Firecrawl RabbitMQ container not running'
+              priority: HIGH
         - uuid: d67c359533a843628baa0d6cf20be576
           name: 'Container Status - Redis'
           key: 'firecrawl.container.status[firecrawl-redis-1]'
@@ -200,6 +220,11 @@ zabbix_export:
           tags:
             - tag: 'Applications:'
               value: FireCrawl
+          triggers:
+            - uuid: 832090c77f5044b8862e07fa1010a005
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.container.status[firecrawl-redis-1])=0'
+              name: 'Firecrawl Redis container not running'
+              priority: HIGH
         - uuid: d2793dd974024e5a973de3c2e921bdb2
           name: 'PostgreSQL Readiness'
           key: firecrawl.postgres.ready
@@ -211,7 +236,7 @@ zabbix_export:
               value: FireCrawl
           triggers:
             - uuid: f1450bb4bfad4e18a712cffc6334558d
-              expression: 'last(/Firecrawl Health Monitor/firecrawl.postgres.ready)'
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.postgres.ready)=0'
               name: 'PostgreSQL not ready'
               priority: HIGH
         - uuid: 8ffd3dd5ea524655b9e9bdb1ba6982a5
@@ -370,7 +395,7 @@ zabbix_export:
               value: FireCrawl
           triggers:
             - uuid: 1918d881f3754db58ac4294371cf9675
-              expression: 'last(/Firecrawl Health Monitor/firecrawl.worker.health)'
+              expression: 'last(/Firecrawl Health Monitor/firecrawl.worker.health)=0'
               name: 'Firecrawl worker unhealthy'
               priority: HIGH
   graphs:
